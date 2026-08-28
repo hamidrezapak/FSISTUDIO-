@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSI Studio | استودیو فناوری‌های هوشمند شهری</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <nav class="glass-nav">
+    <div class="nav-container">
+      <div class="brand"><span class="brand-gold">FSI</span> STUDIO</div>
+      <ul class="nav-links">
+        <li><a href="#hero">خانه</a></li>
+        <li><a href="#platform">معماری پلتفرم</a></li>
+        <li><a href="#products">محصولات</a></li>
+        <li><a href="#team">تیم راهبری</a></li>
+        <li><a href="#contact" class="btn-gold-sm">ارتباط با ما</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero-section">
+    <div class="hero-content">
+      <div class="badge">GeoAI & Urban Operating System</div>
+      <h1 class="hero-title">تحول هوشمند مدیریت شهری با <span class="gold-gradient">دوقلوی دیجیتال و AI</span></h1>
+      <p class="hero-desc">
+        استودیو فضای سوم ایرانیان (FSI)؛ تبدیل کلان‌داده‌های کالبدی، اسناد و جریان‌های شهری به سناریوهای بهینه، تصمیم‌های استنادی و هشدارهای بلادرنگ.
+      </p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-gold">کاوش محصولات</a>
+        <a href="#contact" class="btn-glass">شروع همکاری سازمانی</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="platform" class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">معماری ۵ لایه پلتفرم FSI</h2>
+      <p class="section-subtitle">زیرساخت ماژولار و مقیاس‌پذیر برای مدیریت داده‌های شهری</p>
+    </div>
+    <div class="layers-grid">
+      <div class="layer-card">
+        <div class="layer-num">۰۱</div>
+        <h3>لایه داده و GIS</h3>
+        <p>دریاچه داده، PostGIS، اتصال به سامانه‌های ۱۳۷، کاداستر و جریان‌های سنسورها.</p>
+      </div>
+      <div class="layer-card">
+        <div class="layer-num">۰۲</div>
+        <h3>لایه هوش زبانی و GeoAI</h3>
+        <p>پایپ‌لاین RAG فارسی، گراف دانش شهری، مدل‌های بینایی ماشین و سنجش از دور.</p>
+      </div>
+      <div class="layer-card">
+        <div class="layer-num">۰۳</div>
+        <h3>لایه قوانین و سرویس‌ها</h3>
+        <p>پایش خودکار ضوابط طرح تفصیلی، API Gateway امن و کنترل جریان مأموریت‌ها.</p>
+      </div>
+      <div class="layer-card">
+        <div class="layer-num">۰۴</div>
+        <h3>لایه WebGIS و سه‌بعدی</h3>
+        <p>موتور رندر CesiumJS، بارگذاری 3D Tiles و داشبوردهای تحلیلی مکانی.</p>
+      </div>
+      <div class="layer-card">
+        <div class="layer-num">۰۵</div>
+        <h3>لایه کاربری و عملیات</h3>
+        <p>کارتابل تخصصی مناطق، دستیار هوشمند سازمانی و اپلیکیشن آنلاین/آفلاین بازرسان میدانی.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">سبد محصولات UrbanTech</h2>
+      <p class="section-subtitle">ابزارهای عملیاتی برای تصمیم‌گیری دقیق در مدیریت شهری</p>
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-filter="all">همه</button>
+        <button class="tab-btn" data-filter="cognitive">هوش دانشی</button>
+        <button class="tab-btn" data-filter="perception">بینایی و پایش</button>
+        <button class="tab-btn" data-filter="simulation">دوقلوی دیجیتال</button>
+      </div>
+    </div>
+    <div class="products-grid">
+      <div class="product-card" data-category="cognitive">
+        <div class="card-tag">Cognitive</div>
+        <h3>FSI CityGPT</h3>
+        <p>مغز دانشی داده‌های شهری؛ پاسخ به پرسش‌های تخصصی شهرسازی متصل به نقشه‌ها و اسناد بالادستی.</p>
+        <button class="card-btn" onclick="openModal('FSI CityGPT', 'موتور کاوش زبانی متصل به مصوبات، طرح تفصیلی و لایه‌های مکانی شهرداری با قابلیت ارجاع دقیق به اسناد مرجع.')">مشاهده جزئیات</button>
+      </div>
+      <div class="product-card" data-category="cognitive">
+        <div class="card-tag">Cognitive</div>
+        <h3>FSI PermitAI</h3>
+        <p>دستیار هوشمند صدور پروانه ساختمانی؛ کنترل مدارک، پهنه‌بندی و رفع گلوگاه‌های اداری.</p>
+        <button class="card-btn" onclick="openModal('FSI PermitAI', 'بررسی خودکار پرونده‌های ساخت‌وساز، کنترل عدم مغایرت با ضوابط منطقه و کاهش چشمگیر زمان صدور مجوز.')">مشاهده جزئیات</button>
+      </div>
+      <div class="product-card" data-category="perception">
+        <div class="card-tag">Perception</div>
+        <h3>FSI GeoAI Watch</h3>
+        <p>رصدخانه هوشمند تغییرات شهری با پردازش تصاویر ماهواره‌ای، کشف تخلفات ساخت‌وساز و پایش باغات.</p>
+        <button class="card-btn" onclick="openModal('FSI GeoAI Watch', 'پایش خودکار تغییرات کالبدی، حریم‌ها و ساخت‌وسازهای غیرمجاز از طریق سنجش از دور و تصاویر ماهواره‌ای.')">مشاهده جزئیات</button>
+      </div>
+      <div class="product-card" data-category="perception">
+        <div class="card-tag">Perception</div>
+        <h3>FSI CleanCity AI</h3>
+        <p>مدیریت هوشمند خدمات شهری و پسماند؛ پیش‌بینی پر شدن مخازن و پایش عملکرد پیمانکاران.</p>
+        <button class="card-btn" onclick="openModal('FSI CleanCity AI', 'بهینه‌سازی مسیر جمع‌آوری پسماند، تحلیل پیام‌های سامانه ۱۳۷ و کنترل کیفی نگهداشت معابر شهری.')">مشاهده جزئیات</button>
+      </div>
+      <div class="product-card" data-category="simulation">
+        <div class="card-tag">Simulation</div>
+        <h3>FSI Resilience Twin</h3>
+        <p>دوقلوی دیجیتال تاب‌آوری و بحران؛ شبیه‌سازی مسیر سیلاب، نقاط فرونشست و هدایت امدادرسانی.</p>
+        <button class="card-btn" onclick="openModal('FSI Resilience Twin', 'شبیه‌سازی حوادث شهری، ارزیابی خطر کالبدی و مدیریت مسیرهای دسترسی خودروهای امدادی در شرایط اضطرار.')">مشاهده جزئیات</button>
+      </div>
+      <div class="product-card" data-category="simulation">
+        <div class="card-tag">Simulation</div>
+        <h3>Urban Policy Simulator</h3>
+        <p>سامانه ارزیابی پیش از اجرای طرح‌های کالبدی؛ سنجش پیامدهای تغییرات ترافیکی و افزایش تراکم.</p>
+        <button class="card-btn" onclick="openModal('Urban Policy Simulator', 'ارزیابی اثرات تغییر خطوط ترافیکی و سناریوهای مداخله کالبدی پیش از تخصیص بودجه و اجرای فیزیکی.')">مشاهده جزئیات</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">اعضای هسته راهبری و توسعه</h2>
+      <p class="section-subtitle">تلفیق دانش تخصصی شهرسازی، ژئوانفورماتیک و هوش مصنوعی</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card highlight-card">
+        <div class="avatar-box">HP</div>
+        <h3>حمیدرضا پاک‌نژاد</h3>
+        <div class="role-badge">مدیر توسعه AI و فناوری</div>
+        <p>معمار خطوط لوله هوش مصنوعی، مدرس AI، دانش‌آموخته CS50 دانشگاه امیرکبیر و توسعه‌دهنده پلتفرم سازمانی.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar-box">AF</div>
+        <h3>علیرضا فاریابی</h3>
+        <div class="role-badge">مدیر ارشد اجرایی (CEO)</div>
+        <p>کارشناس ارشد آمایش شهری؛ راهبر طرح‌های توسعه و کالبدی و تحلیل‌های فضایی.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar-box">MA</div>
+        <h3>محسن عباس‌نژاد جلوگیر</h3>
+        <div class="role-badge">راهبر ارشد تاب‌آوری و مسکن</div>
+        <p>دکتری برنامه‌ریزی شهری دانشگاه تهران؛ پژوهشگر تاب‌آوری کالبدی و مؤلف هوش مصنوعی مسکن.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar-box">MJ</div>
+        <h3>محمد جوشن‌پور</h3>
+        <div class="role-badge">مهندس ارشد GIS و مکانیابی</div>
+        <p>کارشناس ارشد آمایش شهری؛ متخصص سامانه‌های WebGIS، تحلیل شبکه و مدل‌های تصمیم‌گیری فضایی.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-container">
+    <div class="contact-box">
+      <div class="contact-info">
+        <h2>ارتباط با استودیو FSI</h2>
+        <p class="contact-lead">درگاه رسمی ارتباطات، هماهنگی جلسات دمو و پروژه‌های شهری:</p>
+        <div class="info-item">
+          <i data-lucide="phone-call"></i>
+          <div>
+            <span class="label">شماره تماس مستقیم:</span>
+            <a href="tel:09124530703" class="val">09124530703</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <i data-lucide="map-pin"></i>
+          <div>
+            <span class="label">آدرس استودیو:</span>
+            <span class="val">پاساژ میلاد، طبقه سوم، فضای سوم ایرانیان (FSI)</span>
+          </div>
+        </div>
+        <div class="social-links-wrapper">
+          <span class="social-title">پیام‌رسان‌ها و شبکه‌های اجتماعی:</span>
+          <div class="social-buttons">
+            <a href="https://t.me/+989124530703" target="_blank" class="social-btn tg">
+              <i data-lucide="send"></i> تلگرام
+            </a>
+            <a href="https://wa.me/989124530703" target="_blank" class="social-btn wa">
+              <i data-lucide="message-circle"></i> واتساپ
+            </a>
+            <a href="https://eitaa.com" target="_blank" class="social-btn eitaa">
+              <i data-lucide="message-square"></i> ایتا
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-side">
+        <h3>ثبت پیام و درخواست دمو</h3>
+        <form onsubmit="handleFormSubmit(event)">
+          <input type="text" id="senderName" placeholder="نام و نام خانوادگی / سازمان" required />
+          <input type="tel" id="senderPhone" placeholder="شماره تماس جهت پیگیری" required />
+          <textarea id="senderMsg" rows="4" placeholder="شرح پروژه، چالش شهری یا ماژول درخواستی..." required></textarea>
+          <button type="submit" class="btn-gold-full">ارسال درخواست</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© ۱۴۰۵ تمامی حقوق برای استودیو فضای سوم ایرانیان (fsistudio.ir) محفوظ است.</p>
+  </footer>
+
+  <div class="modal" id="infoModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <button class="btn-gold" onclick="closeModal()">متوجه شدم</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
