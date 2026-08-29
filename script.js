@@ -1,639 +1,319 @@
-:root {
-  --bg: #040711;
-  --card: rgba(10, 17, 30, 0.75);
-  --card-border: rgba(0, 240, 255, 0.15);
-  --gold: #d4af37;
-  --gold-glow: rgba(212, 175, 55, 0.45);
-  --cyan: #00f0ff;
-  --cyan-glow: rgba(0, 240, 255, 0.4);
-  --text: #f0f4f8;
-  --muted: #8e9eb5;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Vazirmatn', sans-serif;
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  overflow-x: hidden;
-}
-
-#canvas-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.glass-nav {
-  position: fixed;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 92%;
-  max-width: 1240px;
-  padding: 0.9rem 1.8rem;
-  background: rgba(8, 14, 25, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  z-index: 100;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-}
-
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.brand-badge {
-  background: linear-gradient(135deg, var(--gold), #ffae19);
-  color: #000;
-  font-weight: 900;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 1rem;
-}
-
-.brand-name {
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  color: #fff;
-}
-
-.nav-links {
-  display: flex;
-  list-style: none;
-  gap: 1.8rem;
-  align-items: center;
-}
-
-.nav-links a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 0.92rem;
-  transition: color 0.3s;
-}
-
-.nav-links a:hover {
-  color: var(--cyan);
-}
-
-.btn-gold-sm {
-  background: var(--gold);
-  color: #000 !important;
-  padding: 0.45rem 1.2rem;
-  border-radius: 8px;
-  font-weight: 700;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.btn-gold-sm:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 15px var(--gold-glow);
-}
-
-.hero-section {
-  position: relative;
-  z-index: 10;
-  min-height: 100vh;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 6%;
-  gap: 2rem;
-}
-
-.hero-content {
-  max-width: 680px;
-  margin-top: 4rem;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.4rem 1.2rem;
-  background: rgba(0, 240, 255, 0.08);
-  border: 1px solid var(--cyan);
-  border-radius: 50px;
-  color: var(--cyan);
-  font-size: 0.85rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
-}
-
-.hero-title {
-  font-size: 2.9rem;
-  line-height: 1.35;
-  margin-bottom: 1.4rem;
-  font-weight: 900;
-}
-
-.gold-gradient {
-  background: linear-gradient(120deg, #fff 10%, var(--gold) 60%, #ff9f1c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-desc {
-  font-size: 1.15rem;
-  color: var(--muted);
-  line-height: 1.85;
-  margin-bottom: 2.2rem;
-}
-
-.hero-cta {
-  display: flex;
-  gap: 1.2rem;
-}
-
-.btn-gold {
-  background: var(--gold);
-  color: #000;
-  padding: 0.85rem 2rem;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 800;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 0 20px var(--gold-glow);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.btn-gold:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 30px var(--gold-glow);
-}
-
-.btn-glass {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--text);
-  padding: 0.85rem 2rem;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 600;
-  backdrop-filter: blur(10px);
-  transition: background 0.3s, border-color 0.3s;
-}
-
-.btn-glass:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--cyan);
-}
-
-.glass-card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 18px;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-}
-
-.hero-hud {
-  width: 330px;
-  padding: 1.8rem;
-  margin-top: 4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.hud-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.pulse-dot {
-  width: 9px;
-  height: 9px;
-  background: #00ff88;
-  border-radius: 50%;
-  box-shadow: 0 0 10px #00ff88;
-  animation: pulse 1.8s infinite;
-}
-
-@keyframes pulse {
-  0% { transform: scale(0.9); opacity: 0.7; }
-  50% { transform: scale(1.3); opacity: 1; }
-  100% { transform: scale(0.9); opacity: 0.7; }
-}
-
-.hud-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.hud-val {
-  font-weight: 700;
-}
-
-.hud-val.cyan { color: var(--cyan); }
-.hud-val.gold { color: var(--gold); }
-.hud-val.green { color: #00ff88; }
-
-.hud-progress {
-  width: 100%;
-  height: 5px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.hud-progress .bar {
-  height: 100%;
-  background: linear-gradient(90deg, var(--cyan), #0072ff);
-}
-
-.hud-progress .gold-bar {
-  background: linear-gradient(90deg, var(--gold), #ff7675);
-}
-
-.section-container {
-  position: relative;
-  z-index: 10;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 7rem 1.5rem;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 4rem;
-}
-
-.section-title {
-  font-size: 2.3rem;
-  margin-bottom: 0.8rem;
-  font-weight: 900;
-}
-
-.section-subtitle {
-  color: var(--muted);
-  font-size: 1.05rem;
-}
-
-.layers-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
-}
-
-.layer-card {
-  background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 2.2rem 1.8rem;
-  border-radius: 16px;
-  backdrop-filter: blur(12px);
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-
-.layer-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--gold);
-  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15);
-}
-
-.layer-num {
-  font-size: 2.2rem;
-  font-weight: 900;
-  color: var(--gold);
-  opacity: 0.6;
-  margin-bottom: 1rem;
-}
-
-.filter-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 0.8rem;
-  margin-top: 2rem;
-  flex-wrap: wrap;
-}
-
-.tab-btn {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--muted);
-  padding: 0.55rem 1.4rem;
-  border-radius: 30px;
-  cursor: pointer;
-  transition: 0.3s;
-  font-weight: 600;
-}
-
-.tab-btn.active, .tab-btn:hover {
-  background: var(--gold);
-  color: #000;
-  border-color: var(--gold);
-  box-shadow: 0 0 12px var(--gold-glow);
-}
-
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
-}
-
-.product-card {
-  background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 2.2rem;
-  border-radius: 18px;
-  backdrop-filter: blur(12px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.3s, border-color 0.3s;
-}
-
-.product-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--cyan);
-  box-shadow: 0 15px 35px rgba(0, 240, 255, 0.12);
-}
-
-.card-tag {
-  align-self: flex-start;
-  font-size: 0.78rem;
-  color: var(--cyan);
-  background: rgba(0, 240, 255, 0.1);
-  border: 1px solid rgba(0, 240, 255, 0.25);
-  padding: 0.3rem 0.85rem;
-  border-radius: 20px;
-  margin-bottom: 1.2rem;
-  font-weight: 700;
-}
-
-.card-btn {
-  margin-top: 1.6rem;
-  background: none;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  padding: 0.75rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 700;
-  transition: background 0.3s, color 0.3s;
-}
-
-.card-btn:hover {
-  background: var(--gold);
-  color: #000;
-}
-
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 2rem;
-}
-
-.team-card {
-  background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 2.2rem 1.8rem;
-  border-radius: 18px;
-  text-align: center;
-  backdrop-filter: blur(12px);
-  transition: transform 0.3s;
-}
-
-.team-card:hover {
-  transform: translateY(-6px);
-}
-
-.highlight-card {
-  border-color: var(--gold);
-  box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
-}
-
-.avatar-box {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: #0d1728;
-  color: var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.3rem;
-  font-weight: 800;
-  margin: 0 auto 1.2rem;
-  border: 2px solid var(--gold);
-  box-shadow: 0 0 15px var(--gold-glow);
-}
-
-.role-badge {
-  font-size: 0.88rem;
-  color: var(--cyan);
-  margin-bottom: 0.9rem;
-  font-weight: 600;
-}
-
-.contact-box {
-  background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 3.5rem;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 3.5rem;
-  backdrop-filter: blur(16px);
-}
-
-.contact-lead {
-  color: var(--muted);
-  margin: 1rem 0 2rem;
-  line-height: 1.8;
-}
-
-.info-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.2rem;
-  margin-bottom: 1.6rem;
-}
-
-.info-item i {
-  color: var(--gold);
-  margin-top: 4px;
-}
-
-.info-item .label {
-  display: block;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.info-item .val {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.social-links-wrapper {
-  margin-top: 2rem;
-  padding-top: 1.8rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.social-title {
-  display: block;
-  margin-bottom: 1rem;
-  font-size: 0.95rem;
-  color: var(--gold);
-  font-weight: 700;
-}
-
-.social-buttons {
-  display: flex;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-}
-
-.social-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.3rem;
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 700;
-  transition: transform 0.2s, filter 0.2s;
-}
-
-.social-btn.tg { background: #229ED9; color: #fff; }
-.social-btn.wa { background: #25D366; color: #fff; }
-.social-btn.eitaa { background: #e65c00; color: #fff; }
-
-.social-btn:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.15);
-}
-
-.contact-form-side h3 {
-  margin-bottom: 1.5rem;
-}
-
-form input, form textarea {
-  width: 100%;
-  padding: 0.95rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  color: #fff;
-  margin-bottom: 1.2rem;
-  outline: none;
-  transition: border-color 0.3s;
-}
-
-form input:focus, form textarea:focus {
-  border-color: var(--cyan);
-}
-
-.btn-gold-full {
-  width: 100%;
-  background: var(--gold);
-  color: #000;
-  border: none;
-  padding: 1rem;
-  border-radius: 10px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 0 15px var(--gold-glow);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.btn-gold-full:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 25px var(--gold-glow);
-}
-
-.footer {
-  text-align: center;
-  padding: 2.5rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  position: relative;
-  z-index: 10;
-}
-
-.modal {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.8);
-  z-index: 200;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-content {
-  padding: 2.8rem;
-  max-width: 500px;
-  width: 90%;
-  text-align: center;
-  position: relative;
-}
-
-.close-btn {
-  position: absolute;
-  top: 12px;
-  left: 18px;
-  font-size: 1.8rem;
-  cursor: pointer;
-  color: var(--muted);
-}
-
-@media (max-width: 992px) {
-  .hero-section {
-    flex-direction: column;
-    text-align: center;
-    padding-top: 7rem;
-  }
-  .hero-hud {
-    width: 100%;
-    max-width: 450px;
-    margin-top: 1rem;
-  }
-  .contact-box {
-    grid-template-columns: 1fr;
-    padding: 2rem;
-  }
-  .nav-links {
-    display: none;
-  }
-  .hero-title {
-    font-size: 2.2rem;
+if (window.lucide) lucide.createIcons();
+
+// ==========================================
+// 1. Scene, Camera & WebGL Renderer Setup
+// ==========================================
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x03060f, 0.012);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 1, 1000);
+camera.position.set(0, 50, 105);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+if (container) container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0x182436, 1.5);
+scene.add(ambientLight);
+
+const dirLight = new THREE.DirectionalLight(0x00f0ff, 2.0);
+dirLight.position.set(50, 100, 50);
+scene.add(dirLight);
+
+const goldLight = new THREE.PointLight(0xd4af37, 3, 200);
+goldLight.position.set(-35, 30, -25);
+scene.add(goldLight);
+
+// ==========================================
+// 2. Tehran Urban Cadastral & Digital Twin Engine
+// ==========================================
+const tehranGroup = new THREE.Group();
+
+const buildingGeo = new THREE.BoxGeometry(1, 1, 1);
+const darkMat = new THREE.MeshStandardMaterial({
+  color: 0x08101d,
+  roughness: 0.2,
+  metalness: 0.85
+});
+
+const buildingCount = 220;
+const instancedBuildings = new THREE.InstancedMesh(buildingGeo, darkMat, buildingCount);
+const dummy = new THREE.Object3D();
+
+let bIdx = 0;
+for (let x = -11; x <= 11; x++) {
+  for (let z = -5; z <= 5; z++) {
+    if (Math.abs(x) < 2 && Math.abs(z) < 2) continue; // Space for landmarks
+    const posX = x * 8.5 + (Math.random() - 0.5) * 3.5;
+    const posZ = z * 8.5 + (Math.random() - 0.5) * 3.5;
+    const height = Math.random() * 24 + 5;
+
+    dummy.position.set(posX, height / 2, posZ);
+    dummy.scale.set(5.8, height, 5.8);
+    dummy.updateMatrix();
+    instancedBuildings.setMatrixAt(bIdx++, dummy.matrix);
   }
 }
+tehranGroup.add(instancedBuildings);
 
+// Milad Tower
+const miladGroup = new THREE.Group();
+const shaftGeo = new THREE.CylinderGeometry(0.7, 1.5, 50, 16);
+const shaftMat = new THREE.MeshStandardMaterial({ color: 0x1a283a, metalness: 0.9, roughness: 0.15 });
+const shaft = new THREE.Mesh(shaftGeo, shaftMat);
+shaft.position.y = 25;
+
+const headGeo = new THREE.CylinderGeometry(4.4, 2.2, 7, 16);
+const headMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true });
+const head = new THREE.Mesh(headGeo, headMat);
+head.position.y = 42;
+
+const spireGeo = new THREE.CylinderGeometry(0.1, 0.4, 18, 8);
+const spire = new THREE.Mesh(spireGeo, shaftMat);
+spire.position.y = 54;
+
+miladGroup.add(shaft, head, spire);
+miladGroup.position.set(-22, 0, -18);
+tehranGroup.add(miladGroup);
+
+// Azadi Monument
+const azadiGroup = new THREE.Group();
+const azadiGeo = new THREE.ConeGeometry(7.5, 14, 4, 1, true);
+const azadiMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, wireframe: true });
+const azadi = new THREE.Mesh(azadiGeo, azadiMat);
+azadi.position.set(22, 7, 8);
+azadi.rotation.y = Math.PI / 4;
+azadiGroup.add(azadi);
+tehranGroup.add(azadiGroup);
+
+// Traffic & Data Flow Particles
+const pCount = 800;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(pCount * 3);
+
+for (let i = 0; i < pCount * 3; i += 3) {
+  pPos[i] = (Math.random() - 0.5) * 200;
+  pPos[i + 1] = 0.4;
+  pPos[i + 2] = (Math.random() - 0.5) * 150;
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+
+const pMat = new THREE.PointsMaterial({
+  color: 0x00f0ff,
+  size: 1.15,
+  transparent: true,
+  opacity: 0.8
+});
+const trafficFlow = new THREE.Points(pGeo, pMat);
+tehranGroup.add(trafficFlow);
+
+// Radar & Ground Grid
+const groundGrid = new THREE.GridHelper(260, 60, 0xd4af37, 0x0b1626);
+groundGrid.position.y = 0.1;
+tehranGroup.add(groundGrid);
+
+scene.add(tehranGroup);
+
+// ==========================================
+// 3. Cinematic Camera Transitions with GSAP
+// ==========================================
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Transition 1: Hero to Platform
+  gsap.to(camera.position, {
+    scrollTrigger: {
+      trigger: "#platform",
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 1.5,
+    },
+    x: 28,
+    y: 22,
+    z: 60,
+    ease: "power2.inOut"
+  });
+
+  // Transition 2: Platform to Products
+  gsap.to(tehranGroup.rotation, {
+    scrollTrigger: {
+      trigger: "#products",
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 2,
+    },
+    y: Math.PI * 0.45,
+    ease: "none"
+  });
+
+  // Transition 3: Products to Team
+  gsap.to(camera.position, {
+    scrollTrigger: {
+      trigger: "#team",
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 1.5,
+    },
+    x: -20,
+    y: 38,
+    z: 75,
+    ease: "power2.inOut"
+  });
+
+  // Transition 4: Team to Contact
+  gsap.to(camera.position, {
+    scrollTrigger: {
+      trigger: "#contact",
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 1.5,
+    },
+    x: 0,
+    y: 18,
+    z: 48,
+    ease: "power2.inOut"
+  });
+}
+
+// ==========================================
+// 4. Real-time Render Loop & Resize
+// ==========================================
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const elapsed = clock.getElapsedTime();
+
+  head.rotation.y = elapsed * 0.55;
+  trafficFlow.position.x = Math.sin(elapsed * 0.2) * 8;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ==========================================
+// 5. Product Category Filtering
+// ==========================================
+const tabBtns = document.querySelectorAll('.tab-btn');
+const productCards = document.querySelectorAll('.product-card');
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.getAttribute('data-filter');
+
+    productCards.forEach(card => {
+      const cat = card.getAttribute('data-category');
+      if (filter === 'all' || cat === filter) {
+        card.style.display = 'flex';
+        if (window.gsap) gsap.fromTo(card, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35 });
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ==========================================
+// 6. Comprehensive Team Resume Data & Modal Engine
+// ==========================================
+const teamData = {
+  hp: {
+    name: "حمیدرضا پاک‌نژاد",
+    avatar: "HP",
+    role: "مدیر توسعه AI و فناوری",
+    bio: "معمار خطوط لوله هوش مصنوعی، مدرس مباحث هوش مصنوعی سازمانی و توسعه‌دهنده پلتفرم‌های تعاملی و دوقلوی دیجیتال. راهبر توسعه فنی پایپ‌لاین‌های GeoAI و RAG فارسی در استودیو FSI.",
+    skills: ["هوش مصنوعی و یادگیری عمیق", "مهندسی پرامپت سازمانی", "توسعه وب و رابط‌های 3D WebGL", "معماری سامانه‌های هوشمند", "تحلیل و پردازش داده‌های مکانی"],
+    projects: "معماری موتور استنادی CityGPT، پیاده‌سازی زیرساخت لایدار و پردازش بلادرنگ جریان‌های شهری."
+  },
+  af: {
+    name: "علیرضا فاریابی",
+    avatar: "AF",
+    role: "مدیر ارشد اجرایی (CEO)",
+    bio: "کارشناس ارشد آمایش شهری؛ راهبر طرح‌های توسعه و کالبدی شهری، هدایت استراتژیک پروژه‌های آمایش و تحلیل‌های فضایی پیشرفته در مقیاس‌های کلان شهری و منطقه‌ای.",
+    skills: ["مدیریت استراتژیک UrbanTech", "آمایش و برنامه‌ریزی شهری", "تحلیل فضایی و کالبدی", "مذاکرات سازمانی B2G"],
+    projects: "راهبری پروژه‌های مشترک سازمانی، توسعه اکوسیستم خدمات شهرداری هوشمند و هدایت پیاده‌سازی طرح‌های تفصیلی."
+  },
+  ma: {
+    name: "محسن عباس‌نژاد جلوگیر",
+    avatar: "MA",
+    role: "راهبر ارشد تاب‌آوری و مسکن",
+    bio: "دکتری برنامه‌ریزی شهری دانشگاه تهران؛ پژوهشگر تخصصی تاب‌آوری کالبدی شهرها، مؤلف کتاب‌های تخصصی حوزه مسکن و پیشگام در ادغام مدل‌های هوش مصنوعی با شبیه‌سازی بحران.",
+    skills: ["مدل‌سازی تاب‌آوری شهری", "سیاست‌گذاری مسکن", "شبیه‌سازی حوادث و بحران کالبدی", "پژوهش و تحلیل داده‌های کلان شهری"],
+    projects: "طراحی سناریوهای پلتفرم FSI Resilience Twin و ارزیابی مخاطرات کالبدی بافت‌های فرسوده."
+  },
+  mj: {
+    name: "محمد جوشن‌پور",
+    avatar: "MJ",
+    role: "مهندس ارشد GIS و مکانیابی",
+    bio: "کارشناس ارشد آمایش شهری؛ متخصص ارشد سامانه‌های WebGIS، طراحی پایگاه‌داده‌های مکانی PostGIS، تحلیل‌های پیچیده شبکه معابر و مدل‌های چندمعیاره تصمیم‌گیری فضایی (MCDM).",
+    skills: ["زیرساخت WebGIS و CesiumJS", "پایگاه‌داده‌های مکانی PostGIS", "تحلیل شبکه و مکانیابی بهینه", "پردازش تصاویر سنجش از دور"],
+    projects: "پیاده‌سازی لایه ژئودتیک کاداستر شهری و اتصال وب‌سرویس‌های جغرافیایی شهرداری به دوقلوی دیجیتال."
+  }
+};
+
+const modal = document.getElementById('globalModal');
+const modalBody = document.getElementById('modalBody');
+
+function openMemberModal(memberKey) {
+  const m = teamData[memberKey];
+  if (!m || !modalBody) return;
+
+  const skillsHtml = m.skills.map(s => `<span class="skill-tag">${s}</span>`).join('');
+
+  modalBody.innerHTML = `
+    <div class="profile-header">
+      <div class="profile-avatar">${m.avatar}</div>
+      <div class="profile-info">
+        <h3>${m.name}</h3>
+        <span class="profile-role">${m.role}</span>
+      </div>
+    </div>
+    <div class="profile-section-title">بیوگرافی و سوابق تخصصی:</div>
+    <p class="profile-text">${m.bio}</p>
+    <div class="profile-section-title">حوزه‌های مهارت و تخصص:</div>
+    <div class="skill-tags">${skillsHtml}</div>
+    <div class="profile-section-title">نقش در اکوسیستم FSI:</div>
+    <p class="profile-text">${m.projects}</p>
+  `;
+
+  modal.style.display = 'flex';
+}
+
+function openProductModal(title, subtitle, desc) {
+  if (!modalBody) return;
+  modalBody.innerHTML = `
+    <h3 style="color: var(--gold); font-size: 1.4rem; margin-bottom: 6px;">${title}</h3>
+    <span style="color: var(--cyan); font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 1.2rem;">${subtitle}</span>
+    <div class="profile-section-title">تشریح عملکرد و دستاورد سازمانی:</div>
+    <p class="profile-text">${desc}</p>
+  `;
+  modal.style.display = 'flex';
+}
+
+function closeModal() {
+  if (modal) modal.style.display = 'none';
+}
+
+window.onclick = function(e) {
+  if (e.target === modal) closeModal();
+};
+
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const nameInput = document.getElementById('senderName');
+  const name = nameInput ? nameInput.value : '';
+  alert(`درخواست شما با موفقیت ثبت شد، جناب آقای/سرکار خانم ${name}. کارشناسان استودیو FSI به زودی با شما تماس خواهند گرفت.`);
+  e.target.reset();
+}
