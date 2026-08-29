@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FSI Studio | استودیو فناوری‌های هوشمند شهری</title>
+  <title>FSI Studio | استودیو فناوری‌های هوشمند شهری و هوش مکانی</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css" />
@@ -13,13 +13,15 @@
 </head>
 <body>
   <div id="canvas-container"></div>
-
   <nav class="glass-nav">
     <div class="nav-container">
-      <div class="brand"><span class="brand-gold">FSI</span> STUDIO</div>
+      <div class="brand">
+        <span class="brand-badge">FSI</span>
+        <span class="brand-name">STUDIO</span>
+      </div>
       <ul class="nav-links">
         <li><a href="#hero">خانه</a></li>
-        <li><a href="#platform">معماری پلتفرم</a></li>
+        <li><a href="#platform">معماری ۵ لایه</a></li>
         <li><a href="#products">محصولات</a></li>
         <li><a href="#team">تیم راهبری</a></li>
         <li><a href="#contact" class="btn-gold-sm">ارتباط با ما</a></li>
@@ -30,7 +32,10 @@
   <section id="hero" class="hero-section">
     <div class="hero-content">
       <div class="badge">GeoAI & Urban Operating System</div>
-      <h1 class="hero-title">تحول هوشمند مدیریت شهری با <span class="gold-gradient">دوقلوی دیجیتال و AI</span></h1>
+      <h1 class="hero-title">
+        تحول هوشمند مدیریت شهری با <br />
+        <span class="gold-gradient">دوقلوی دیجیتال تهران و AI</span>
+      </h1>
       <p class="hero-desc">
         استودیو فضای سوم ایرانیان (FSI)؛ تبدیل کلان‌داده‌های کالبدی، اسناد و جریان‌های شهری به سناریوهای بهینه، تصمیم‌های استنادی و هشدارهای بلادرنگ.
       </p>
@@ -39,12 +44,33 @@
         <a href="#contact" class="btn-glass">شروع همکاری سازمانی</a>
       </div>
     </div>
+
+    <div class="hero-hud glass-card">
+      <div class="hud-header">
+        <span class="pulse-dot"></span>
+        <span class="hud-title">GeoAI Watch | پایش زنده تهران</span>
+      </div>
+      <div class="hud-row">
+        <span>شاخص روانی ترافیک بزرگراهی</span>
+        <span class="hud-val cyan">۸۶.۴٪</span>
+      </div>
+      <div class="hud-progress"><div class="bar" style="width: 86%;"></div></div>
+      <div class="hud-row">
+        <span>پایش تخلفات کالبدی و حریم</span>
+        <span class="hud-val gold">۱۲ مورد فعال</span>
+      </div>
+      <div class="hud-progress"><div class="bar gold-bar" style="width: 45%;"></div></div>
+      <div class="hud-row">
+        <span>وضعیت بار محاسباتی CityGPT</span>
+        <span class="hud-val green">عادی (24ms)</span>
+      </div>
+    </div>
   </section>
 
   <section id="platform" class="section-container">
     <div class="section-header">
       <h2 class="section-title">معماری ۵ لایه پلتفرم FSI</h2>
-      <p class="section-subtitle">زیرساخت ماژولار و مقیاس‌پذیر برای مدیریت داده‌های شهری</p>
+      <p class="section-subtitle">زیرساخت ماژولار و سازمانی پردازش کلان‌داده‌های شهری</p>
     </div>
     <div class="layers-grid">
       <div class="layer-card">
@@ -199,7 +225,7 @@
           <input type="text" id="senderName" placeholder="نام و نام خانوادگی / سازمان" required />
           <input type="tel" id="senderPhone" placeholder="شماره تماس جهت پیگیری" required />
           <textarea id="senderMsg" rows="4" placeholder="شرح پروژه، چالش شهری یا ماژول درخواستی..." required></textarea>
-          <button type="submit" class="btn-gold-full">ارسال درخواست</button>
+          <button type="submit" class="btn-gold-full">ارسال درخواست دمو</button>
         </form>
       </div>
     </div>
@@ -210,11 +236,11 @@
   </footer>
 
   <div class="modal" id="infoModal">
-    <div class="modal-content">
+    <div class="modal-content glass-card">
       <span class="close-btn" onclick="closeModal()">&times;</span>
       <h3 id="modalTitle"></h3>
       <p id="modalDesc"></p>
-      <button class="btn-gold" onclick="closeModal()">متوجه شدم</button>
+      <button class="btn-gold" onclick="closeModal()">بستن پنجره</button>
     </div>
   </div>
 
